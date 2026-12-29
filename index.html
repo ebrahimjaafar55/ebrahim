@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="الموقع الشخصي لإبراهيم — صانع محتوى علمي، مؤلف كتب علم نفس ورواية، وباني تطبيقات. كتبه وتطبيقاته وقنواته في مكان واحد." />
+<link rel="icon" href="data:," />
+<title>EBRAHIM | إبراهيم — الموقع الشخصي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef1f6;
+    --bg-soft:#e3e8f0;
+    --surface:#ffffff;
+    --surface-2:#f4f6fa;
+    --ink:#101c30;
+    --ink-soft:#43536c;
+    --line:#d3dae6;
+    --navy:#0a1730;
+    --navy-2:#10264d;
+    --gold:#a87f14;
+    --gold-bright:#c9a227;
+    --gold-soft:#f3e9cd;
+    --accent:#1d4e89;
+    --chip:#e8edf5;
+    --shadow:0 18px 40px rgba(10,23,48,.14);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#081120;
+      --bg-soft:#0b1a33;
+      --surface:#0e1e3a;
+      --surface-2:#122647;
+      --ink:#eef2f9;
+      --ink-soft:#a9b8cf;
+      --line:#24365a;
+      --navy:#050c1a;
+      --navy-2:#0a1730;
+      --gold:#d9b23c;
+      --gold-bright:#e6c65c;
+      --gold-soft:#2a2410;
+      --accent:#7fb0e8;
+      --chip:#16294a;
+      --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;
+    font-family:"Tajawal",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.head-font{font-family:"Cairo",sans-serif;line-height:1.35;margin:0}
+  .latin{font-family:"Cormorant Garamond",serif;letter-spacing:.01em}
+  a{color:var(--accent)}
+  img{max-width:100%;display:block}
+  button,[role="button"],a.btn,a.chip-link{min-height:2.75rem}
+  .wrap{max-width:1140px;margin-inline:auto;padding-inline:20px}
+
+  /* ---------- Nav ---------- */
+  .topnav{
+    position:sticky;top:0;z-index:50;overflow-x:clip;max-width:100vw;
+    background:color-mix(in srgb, var(--navy) 92%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(201,162,39,.35);
+  }
+  .topnav .wrap{display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap;min-width:0}
+  .brand{color:#fff;text-decoration:none;font-family:"Cairo",sans-serif;font-weight:900;font-size:1.15rem;white-space:nowrap;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+  .brand b{color:var(--gold-bright);font-weight:900}
+  .navlinks{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+  .navlinks a{
+    color:#dbe4f2;text-decoration:none;font-size:.95rem;font-weight:500;
+    padding:10px 12px;border-radius:10px;min-height:2.75rem;display:inline-flex;align-items:center;
+  }
+  .navlinks a:hover{background:rgba(255,255,255,.1);color:#fff}
+  .nav-toggle{display:none;margin-inline-start:auto;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:8px 14px;font-family:"Cairo",sans-serif;font-weight:700;cursor:pointer;flex:0 0 auto}
+  @media (max-width:760px){
+    .topnav .wrap{gap:8px;padding-inline:14px}
+    .brand{font-size:.98rem}
+    .nav-toggle{display:inline-flex;align-items:center}
+    .navlinks{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;margin:6px 0 4px}
+    .navlinks.open{display:flex}
+    .navlinks a{background:rgba(255,255,255,.06)}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(201,162,39,.22), transparent 60%),
+      radial-gradient(700px 500px at 8% 110%, rgba(29,78,137,.5), transparent 60%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 70%, #173763 100%);
+    color:#eef2f9;
+    overflow:hidden;
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding-block:56px 64px}
+  @media (max-width:860px){ .hero .wrap{grid-template-columns:1fr;padding-block:36px 44px} }
+  .hero-name{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:900;color:#fff;line-height:1.15}
+  .hero-name .gold{color:var(--gold-bright)}
+  .hero-latin{font-size:clamp(1.3rem,3vw,1.7rem);color:#c8d5ea;letter-spacing:.35em;text-transform:uppercase;margin-top:2px}
+  .hero-roles{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}
+  .hero-roles span{
+    border:1px solid rgba(201,162,39,.55);color:#f0df9e;background:rgba(201,162,39,.1);
+    border-radius:999px;padding:5px 14px;font-size:.92rem;font-weight:500;
+  }
+  .hero p.lead{font-size:1.13rem;color:#cdd9ec;max-width:34rem;margin:0 0 26px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    text-decoration:none;font-family:"Cairo",sans-serif;font-weight:800;font-size:1rem;
+    border-radius:12px;padding:10px 22px;border:1px solid transparent;cursor:pointer;
+  }
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),#a87f14);color:#131a08}
+  .btn-gold:hover{filter:brightness(1.07)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .hero-photo{position:relative}
+  .hero-photo img{
+    border-radius:22px;box-shadow:var(--shadow);
+    border:1px solid rgba(201,162,39,.5);
+    width:100%;height:auto;
+  }
+  .hero-photo::after{
+    content:"";position:absolute;inset:auto -14px -14px auto;width:110px;height:110px;
+    border-inline-end:3px solid var(--gold-bright);border-bottom:3px solid var(--gold-bright);
+    border-end-end-radius:22px;opacity:.8;
+  }
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);
+    border-block:1px solid rgba(255,255,255,.14);
+  }
+  .hero-stats div{background:rgba(6,14,30,.55);padding:16px 12px;text-align:center}
+  .hero-stats strong{display:block;font-family:"Cairo",sans-serif;font-size:1.45rem;color:var(--gold-bright);line-height:1.2}
+  .hero-stats small{color:#b9c8de;font-size:.88rem}
+  @media (max-width:640px){ .hero-stats{grid-template-columns:repeat(2,1fr)} }
+
+  /* ---------- Sections ---------- */
+  section.block{padding-block:64px}
+  section.block.alt{background:var(--bg-soft)}
+  .sec-head{max-width:44rem;margin-bottom:34px}
+  .sec-head .no{color:var(--gold);font-family:"Cairo",sans-serif;font-weight:800;font-size:.95rem;letter-spacing:.08em}
+  .sec-head h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:900;margin:4px 0 8px}
+  .sec-head p{color:var(--ink-soft);margin:0;font-size:1.05rem}
+
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr} }
+  .about-grid p{margin:0 0 14px;font-size:1.06rem}
+  .facts{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+  .facts h3{font-size:1.1rem;margin-bottom:12px}
+  .facts dl{margin:0;display:grid;gap:10px}
+  .facts .row{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+  .facts .row:last-child{border-bottom:0;padding-bottom:0}
+  .facts dt{color:var(--ink-soft);font-size:.95rem}
+  .facts dd{margin:0;font-weight:700;text-align:end}
+
+  /* Books */
+  .book-duo{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media (max-width:860px){ .book-duo{grid-template-columns:1fr} }
+  .book-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  }
+  .book-card .cover{position:relative}
+  .book-card .cover img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 30%}
+  .book-card .cover .tag{
+    position:absolute;top:14px;inset-inline-start:14px;background:var(--navy);color:#f0df9e;
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:999px;
+    border:1px solid rgba(201,162,39,.6);
+  }
+  .book-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .book-body h3{font-size:1.35rem;font-weight:900}
+  .book-body .en-title{color:var(--ink-soft);font-size:1.15rem}
+  .book-body p{margin:0;color:var(--ink-soft)}
+  .book-meta{display:flex;flex-wrap:wrap;gap:8px}
+  .book-meta span{background:var(--chip);border-radius:8px;padding:3px 10px;font-size:.88rem;font-weight:500}
+  .buy-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+  .buy-row a{
+    text-decoration:none;font-weight:700;font-size:.93rem;border-radius:10px;padding:8px 14px;
+    display:inline-flex;align-items:center;min-height:2.5rem;
+  }
+  .buy-main{background:var(--navy);color:#fff}
+  .buy-main:hover{background:var(--navy-2)}
+  .buy-alt{border:1px solid var(--line);color:var(--ink);background:var(--surface-2)}
+  .buy-alt:hover{border-color:var(--gold)}
+  .buy-free{color:var(--gold);font-weight:800}
+  .goldline{height:3px;background:linear-gradient(90deg,transparent,var(--gold-bright),transparent)}
+
+  /* Door novel — wide card inside the books section */
+  .door-card{
+    margin-top:26px;background:var(--navy);color:#e8eef8;border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);display:grid;grid-template-columns:300px 1fr;
+  }
+  .door-card>img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+  @media (max-width:760px){
+    .door-card{grid-template-columns:1fr}
+    .door-card>img{aspect-ratio:16/10;height:auto}
+  }
+
+  /* Novels */
+  .novel-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media (max-width:860px){ .novel-grid{grid-template-columns:1fr} }
+  .novel-card{background:var(--navy);color:#e8eef8;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .novel-card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 25%}
+  .novel-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .novel-body .pen{color:var(--gold-bright);font-weight:700;font-size:.95rem}
+  .novel-body h3{color:#fff;font-size:1.9rem}
+  .novel-body p{margin:0;color:#bccbe2}
+  .novel-body .hook{color:#f0df9e;font-style:normal}
+  .badge-ku{
+    display:inline-block;background:rgba(201,162,39,.15);border:1px solid rgba(201,162,39,.6);
+    color:#f0df9e;border-radius:8px;padding:3px 10px;font-size:.88rem;font-weight:700;width:fit-content;
+  }
+  .novel-body .buy-row a.buy-main{background:linear-gradient(180deg,var(--gold-bright),#a87f14);color:#131a08}
+  .novel-body .buy-alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+
+  /* Other books list */
+  .list-rows{display:grid;gap:12px}
+  .list-row{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .list-row .txt{flex:1;min-width:220px}
+  .list-row h3{font-size:1.08rem}
+  .list-row p{margin:2px 0 0;color:var(--ink-soft);font-size:.95rem}
+  .list-row .price{font-family:"Cairo",sans-serif;font-weight:900;color:var(--gold);white-space:nowrap}
+  .list-row a.go{
+    text-decoration:none;font-weight:800;font-family:"Cairo",sans-serif;font-size:.95rem;
+    background:var(--navy);color:#fff;border-radius:10px;padding:8px 16px;display:inline-flex;align-items:center;min-height:2.5rem;
+  }
+
+  /* Apps */
+  .apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:960px){ .apps-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:620px){ .apps-grid{grid-template-columns:1fr} }
+  .app-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px}
+  .app-card .glyph{
+    width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+    background:var(--navy);color:var(--gold-bright);font-family:"Cairo",sans-serif;font-weight:900;font-size:1.3rem;
+  }
+  .app-card h3{font-size:1.15rem}
+  .app-card p{margin:0;color:var(--ink-soft);font-size:.98rem;flex:1}
+  .status{font-size:.85rem;font-weight:700;width:fit-content;border-radius:999px;padding:2px 10px}
+  .status.live{background:#e2f2e4;color:#1c6b2a}
+  .status.test{background:#fdf3d7;color:#7a5c00}
+  .status.web{background:#e2ebfa;color:#1d4e89}
+  @media (prefers-color-scheme: dark){
+    .status.live{background:#12351a;color:#8fd79b}
+    .status.test{background:#3a2f08;color:#ecd27a}
+    .status.web{background:#122c4d;color:#9cc2f2}
+  }
+  .app-card a{font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:2.5rem}
+
+  /* Services */
+  .svc-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+  @media (max-width:860px){ .svc-layout{grid-template-columns:1fr} }
+  .svc-feature{
+    background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#e8eef8;
+    border-radius:var(--radius);padding:28px;border:1px solid rgba(201,162,39,.45);
+  }
+  .svc-feature h3{color:#fff;font-size:1.5rem;margin-bottom:10px}
+  .svc-feature p{color:#bccbe2;margin:0 0 18px}
+  .svc-list{display:grid;gap:12px}
+  .svc-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+  .svc-item h3{font-size:1.08rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .svc-item h3 .where{color:var(--gold);font-size:.88rem;font-weight:800}
+  .svc-item p{margin:4px 0 0;color:var(--ink-soft);font-size:.97rem}
+
+  /* Channels */
+  .channels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  @media (max-width:960px){ .channels{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:620px){ .channels{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .channel{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0;
+    padding:16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px;
+  }
+  .channel:hover{border-color:var(--gold-bright);transform:translateY(-2px)}
+  .channel b{font-family:"Cairo",sans-serif;font-size:1.02rem}
+  .channel span{color:var(--ink-soft);font-size:.88rem;direction:ltr;text-align:end;unicode-bidi:plaintext;overflow-wrap:anywhere}
+  .stores-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .stores-row a{
+    text-decoration:none;font-weight:800;font-family:"Cairo",sans-serif;
+    border:1.5px solid var(--navy);color:var(--ink);border-radius:12px;padding:10px 18px;
+    display:inline-flex;align-items:center;min-height:2.75rem;background:var(--surface);
+  }
+  @media (prefers-color-scheme: dark){ .stores-row a{border-color:var(--gold-bright)} }
+  .stores-row a:hover{background:var(--gold-soft)}
+
+  /* Contact */
+  .contact-box{
+    background:linear-gradient(160deg,var(--navy),var(--navy-2));border-radius:22px;color:#e8eef8;
+    padding:38px 30px;text-align:center;border:1px solid rgba(201,162,39,.45);
+  }
+  .contact-box h2{color:#fff;font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:8px}
+  .contact-box p{color:#bccbe2;margin:0 auto 22px;max-width:32rem}
+  .email-line{
+    direction:ltr;font-family:"Cairo",sans-serif;font-weight:800;font-size:clamp(1.05rem,3.5vw,1.5rem);
+    color:var(--gold-bright);word-break:break-all;
+  }
+  .contact-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .copy-note{color:#9fe8a9;font-size:.95rem;min-height:1.6em;margin-top:10px}
+
+  footer{padding:34px 0 20px;color:var(--ink-soft);font-size:.93rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+  footer a{color:var(--ink-soft)}
+  .reveal{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a class="brand" href="#top">EBRAHIM <b>|</b> ابراهيم</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">القائمة ☰</button>
+    <div class="navlinks" id="navLinks">
+      <a href="#about">من أنا</a>
+      <a href="#books">كتبي</a>
+      <a href="#apps">التطبيقات</a>
+      <a href="#channels">قنواتي</a>
+      <a href="#contact">تواصل</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="hero-latin" dir="ltr">EBRAHIM</div>
+      <h1 class="hero-name">إبراهيم <span class="gold">—</span> صانعُ محتوًى وكاتبٌ وبانٍ</h1>
+      <div class="hero-roles">
+        <span>صانع محتوى علمي وفضائي</span>
+        <span>مؤلف كتب علم نفس</span>
+        <span>روائي</span>
+        <span>باني تطبيقات</span>
+        <span>طالب علوم صحية</span>
+      </div>
+      <p class="lead">أصنع مقاطع قصيرة تشرح العلم والفضاء ببساطة، وأكتب في علم النفس والرواية، وأبني تطبيقات تعليمية — وكل ذلك يجتمع هنا: كتبي وتطبيقاتي وقنواتي في صفحة واحدة.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#books">تصفّح كتبي</a>
+        <a class="btn btn-ghost" href="#apps">جرّب تطبيقاتي</a>
+        <a class="btn btn-ghost" href="#contact">تواصل معي</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/portrait.jpg" alt="بورتريه مرسوم لإبراهيم أمام شاشة تعرض رسومًا توضيحية عن الدماغ ومركز المكافأة والتعافي" />
+      <div style="text-align:center;color:#93a7c6;font-size:.85rem;margin-top:10px">بورتريه مرسوم بأسلوب العلامة</div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><strong>+٧</strong><small>سنوات خبرة في المبيعات</small></div>
+    <div><strong>٤</strong><small>كتب علم نفس بالعربية والإنجليزية</small></div>
+    <div><strong>٣</strong><small>تطبيقات على Google Play</small></div>
+    <div><strong>١٬٠٠٠</strong><small>اختبار IELTS داخل تطبيق BandUp</small></div>
+  </div>
+</header>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no">٠١ — نبذة</div>
+      <h2>من أنا؟</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>أنا إبراهيم — صانع المحتوى العلمي خلف علامة <strong>EBRAHIM | ابراهيم</strong>، أنشر مقاطع قصيرة يومية عن العلم والفضاء والتقنية بالعربية على تيك توك وإنستغرام ويوتيوب وبقية المنصات.</p>
+        <p>أكتب وأُصدر كتبًا بنفسي: كتابان في علم النفس — «فكّ التعلّق» و«سيكولوجية التلاعب النفسي» — وكلٌّ منهما بالعربية والإنجليزية، ورواية إنجليزية على أمازون كيندل باسم قلم، وكتاب ألغاز منطقية. وأبني تطبيقاتي بنفسي من الفكرة حتى متجر Google Play.</p>
+        <p>أنا طالب بكالوريوس علوم صحية، وخبرتي المهنية تمتد لأكثر من سبع سنوات في المبيعات.</p>
+      </div>
+      <aside class="facts reveal">
+        <h3>بطاقة سريعة</h3>
+        <dl>
+          <div class="row"><dt>الدراسة</dt><dd>طالب بكالوريوس علوم صحية</dd></div>
+          <div class="row"><dt>الخبرة المهنية</dt><dd>+٧ سنوات في المبيعات</dd></div>
+          <div class="row"><dt>اسم القلم</dt><dd><span class="latin">Ava Sinclair</span></dd></div>
+          <div class="row"><dt>براند الألغاز</dt><dd><span class="latin">Casebook Press</span></dd></div>
+          <div class="row"><dt>التواصل</dt><dd>بالبريد الإلكتروني فقط</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="books">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no">٠٢ — المكتبة</div>
+      <h2>كتبي</h2>
+      <p>كتابان في علم النفس كتبتُهما ونشرتُهما باسمي، كلٌّ منهما بنسختين: عربية وإنجليزية — مع عيّنات مجانية قبل الشراء. ويليهما روايتي الإنجليزية وكتاب الألغاز.</p>
+    </div>
+    <div class="book-duo">
+      <article class="book-card reveal">
+        <div class="cover">
+          <img src="assets/attachment.webp" alt="فن غلاف كتاب فك التعلق: يدان تطلقان خيوطًا ذهبية متوهجة وحمائم تطير نحو النور" />
+          <span class="tag">علم نفس</span>
+        </div>
+        <div class="goldline"></div>
+        <div class="book-body">
+          <h3>فكّ التعلّق والتحرّر من القيود</h3>
+          <div class="en-title latin">Breaking the Attachment</div>
+          <p>رحلة عملية لفهم التعلّق العاطفي المؤذي وفكّ قيوده خطوة بخطوة، واستعادة توازنك وحياتك — كتاب لمن علِق في علاقة أو ذكرى أو عادة تستنزفه.</p>
+          <div class="book-meta"><span>٢٠١ صفحة</span><span>PDF + EPUB</span><span>$10</span><span>بقلم: د. إبراهيم أحمد</span></div>
+          <div class="buy-row">
+            <a class="buy-main" href="https://payhip.com/b/lWLgJ" target="_blank" rel="noopener">اشترِ من Payhip</a>
+            <a class="buy-alt" href="https://jafaar2.gumroad.com/l/xuzndy" target="_blank" rel="noopener">Gumroad</a>
+            <a class="buy-alt" href="https://www.amazon.com/dp/B0HX9X58TC" target="_blank" rel="noopener">Kindle</a>
+            <a class="buy-free" href="https://payhip.com/b/5RXT1" target="_blank" rel="noopener">عيّنة مجانية ↓</a>
+          </div>
+          <div class="buy-row">
+            <a class="buy-alt" href="https://payhip.com/b/BW8hV" target="_blank" rel="noopener">النسخة الإنجليزية — Payhip</a>
+            <a class="buy-alt" href="https://www.amazon.com/dp/B0HXBBWKF1" target="_blank" rel="noopener">English — Kindle</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="book-card reveal">
+        <div class="cover">
+          <img src="assets/manipulation.webp" alt="فن غلاف كتاب سيكولوجية التلاعب النفسي: يد تحرك أقنعة وقطع شطرنج بخيوط خفية" />
+          <span class="tag">علم نفس</span>
+        </div>
+        <div class="goldline"></div>
+        <div class="book-body">
+          <h3>سيكولوجية التلاعب النفسي</h3>
+          <div class="en-title latin">The Psychology of Psychological Manipulation</div>
+          <p>٤٣ تقنية تلاعب موثّقة — كيف تُمارَس عليك في العلاقات والعمل والإعلام، وكيف تكشفها وتحصّن نفسك منها. أضخم كتبي وأكثرها توثيقًا.</p>
+          <div class="book-meta"><span>٥١٥ صفحة</span><span>PDF + EPUB</span><span>$9.99</span><span>٤٣ تقنية موثقة</span></div>
+          <div class="buy-row">
+            <a class="buy-main" href="https://payhip.com/b/MYzFP" target="_blank" rel="noopener">اشترِ من Payhip</a>
+            <a class="buy-alt" href="https://jafaar2.gumroad.com/l/ioolvg" target="_blank" rel="noopener">Gumroad</a>
+            <a class="buy-free" href="https://payhip.com/b/730wo" target="_blank" rel="noopener">عيّنة مجانية ↓</a>
+          </div>
+          <div class="buy-row">
+            <a class="buy-alt" href="https://payhip.com/b/pJ4rY" target="_blank" rel="noopener">النسخة الإنجليزية — Payhip</a>
+            <a class="buy-alt" href="https://payhip.com/b/f1ngx" target="_blank" rel="noopener">English sample ↓</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <article class="door-card reveal">
+      <img src="assets/saga.webp" alt="فن غلاف رواية The Door That Blinds Me: امرأة بفستان أزرق تقف أمام باب خشبي ضخم يتسرب منه نور ذهبي داخل قصر عتيق" />
+      <div class="novel-body">
+        <span class="pen">روايتي بالإنجليزية — بقلم Ava Sinclair، سلسلة The Ashworth Sisters، الكتاب الأول</span>
+        <h3 class="latin">The Door That Blinds Me</h3>
+        <p>«خلف الباب» — ملحمة عائلية من ٣٢ فصلًا وخاتمة (نحو ١٠٩ آلاف كلمة): قصة صوفيا ودانيال داخل عائلة آشوورث — حزن عميق وتشويق وأسرار خلف أبواب مغلقة، وكل كتاب في السلسلة قصة كاملة مستقلة لبطلَيه.</p>
+        <span class="badge-ku">متاحة على Kindle Unlimited</span>
+        <span class="badge-ku">🎁 مجانية على كيندل من ١ إلى ٣ يناير ٢٠٢٧</span>
+        <div class="buy-row">
+          <a class="buy-main" href="https://www.amazon.com/dp/B0HY39NB3L" target="_blank" rel="noopener">اقرأها على أمازون</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="list-rows" style="margin-top:14px">
+      <div class="list-row reveal">
+        <div class="txt">
+          <h3><span class="latin">Murder Mystery Puzzle Book: 100 Logic Cases to Solve</span></h3>
+          <p>١٠٠ قضية غموض منطقية موثّقة الحل تدقّقها بنفسك كالمحقق — ورقي 8.5×11، ‏١٦١ صفحة، من براند Casebook Press.</p>
+        </div>
+        <span class="price">$14.99</span>
+        <a class="go" href="https://www.amazon.com/dp/B0HY46QDPC" target="_blank" rel="noopener">على أمازون</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="apps">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no">٠٣ — التقنية</div>
+      <h2>تطبيقاتي وأدواتي</h2>
+      <p>أبني منتجاتي الرقمية بنفسي — من الفكرة والتصميم حتى النشر على Google Play.</p>
+    </div>
+    <div class="apps-grid">
+      <article class="app-card reveal">
+        <div class="glyph">B</div>
+        <h3>BandUp — اختبارات IELTS</h3>
+        <span class="status test">اختبار مغلق على Google Play</span>
+        <p>١٬٠٠٠ اختبار تدريبي لمهارات IELTS لمساعدتك على رفع درجتك (Band) بتدريب حقيقي مكثّف.</p>
+        <a href="https://play.google.com/apps/testing/com.ebrahim.bandupielts" target="_blank" rel="noopener">انضم للاختبار ←</a>
+      </article>
+      <article class="app-card reveal">
+        <div class="glyph">ن</div>
+        <h3>مغامرة الحروف — Noor Letters</h3>
+        <span class="status test">اختبار مغلق على Google Play</span>
+        <p>تطبيق أطفال يعلّم الحروف العربية بالمغامرة واللعب، وبطله «علي» يرافق طفلك خطوة بخطوة.</p>
+        <a href="https://play.google.com/apps/testing/com.ebrahim.noorletters" target="_blank" rel="noopener">انضم للاختبار ←</a>
+      </article>
+      <article class="app-card reveal">
+        <div class="glyph">3D</div>
+        <h3>Heart 3D Explorer</h3>
+        <span class="status live">حيّ على Google Play</span>
+        <p>أطلس تشريح بشري ثلاثي الأبعاد بالإنجليزية الطبية: كل عضو بنموذجه الحقيقي ومكتبته الخاصة، لطلاب الطب والعلوم الصحية.</p>
+        <a href="https://play.google.com/apps/testing/com.ebrahim.heart3dexplorer" target="_blank" rel="noopener">جرّبه الآن ←</a>
+      </article>
+      <article class="app-card reveal">
+        <div class="glyph">⇩</div>
+        <h3>منزّل الفيديوهات</h3>
+        <span class="status web">أداة ويب — مجاني ١٠ مرات يوميًا</span>
+        <p>نزّل فيديوهات فيسبوك وسناب شات وتيك توك برابط واحد، بواجهة تدعم ٤٥ لغة، وباقة Premium لمن يحتاج أكثر.</p>
+        <a href="https://ebrahimjaafar55.github.io/video-downloader/" target="_blank" rel="noopener">افتح الأداة ←</a>
+      </article>
+      <article class="app-card reveal">
+        <div class="glyph">✎</div>
+        <h3>مدونة العلوم</h3>
+        <span class="status web">مقالات يومية</span>
+        <p>النسخة المكتوبة من محتواي العلمي: مقال يومي موسّع عن الفضاء والعلوم والتقنية، بموضوعات المقاطع نفسها وبأسلوب بشري قريب.</p>
+        <a href="https://ebrahimjaafar55.blogspot.com" target="_blank" rel="noopener">اقرأ المدونة ←</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="channels">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="no">٠٤ — المتابعة</div>
+      <h2>قنواتي وحساباتي</h2>
+      <p>محتوى علمي يومي الساعة ١٢:٠٠ ظهرًا و٨:٠٠ مساءً — تابعني حيثما كنت، وابحث عن وسم <strong dir="ltr">#EBRAHIM_JAFAAR</strong></p>
+    </div>
+    <div class="channels">
+      <a class="channel reveal" href="https://www.youtube.com/@EBRAHIM_JAAFAR" target="_blank" rel="noopener"><b>يوتيوب — الرئيسية</b><span>@EBRAHIM_JAAFAR</span></a>
+      <a class="channel reveal" href="https://www.tiktok.com/@ebrahim.jaafar3" target="_blank" rel="noopener"><b>تيك توك</b><span>@ebrahim.jaafar3</span></a>
+      <a class="channel reveal" href="https://www.instagram.com/ebrahimjaafar55" target="_blank" rel="noopener"><b>إنستغرام</b><span>@ebrahimjaafar55</span></a>
+      <a class="channel reveal" href="https://www.threads.net/@ebrahimjaafar55" target="_blank" rel="noopener"><b>ثريدز</b><span>@ebrahimjaafar55</span></a>
+      <a class="channel reveal" href="https://x.com/ebrahimjaafar55" target="_blank" rel="noopener"><b>X (تويتر)</b><span>@ebrahimjaafar55</span></a>
+      <a class="channel reveal" href="https://www.facebook.com/EBRAHIM.JAAFAR55" target="_blank" rel="noopener"><b>فيسبوك — الصفحة</b><span>@EBRAHIM.JAAFAR55</span></a>
+      <a class="channel reveal" href="https://www.pinterest.com/ebrahimjaafar55" target="_blank" rel="noopener"><b>بنترست</b><span>@ebrahimjaafar55</span></a>
+      <a class="channel reveal" href="https://whatsapp.com/channel/0029VbA4w0gD8SDwgyf2581y" target="_blank" rel="noopener"><b>قناة واتساب</b><span>EBRAHIM | ابراهيم</span></a>
+      <a class="channel reveal" href="https://www.youtube.com/@EbrahimSamples" target="_blank" rel="noopener"><b>يوتيوب — نماذج الأعمال</b><span>@EbrahimSamples</span></a>
+      <a class="channel reveal" href="https://www.linkedin.com/in/ebrahim-ahmed-823498458" target="_blank" rel="noopener"><b>لينكدإن</b><span>EBRAHIM AHMED</span></a>
+      <a class="channel reveal" href="https://ebrahimjaafar55.blogspot.com" target="_blank" rel="noopener"><b>مدونة العلوم</b><span>ebrahimjaafar55.blogspot.com</span></a>
+      <a class="channel reveal" href="https://ebrahimjaafar55.github.io/ebrahim-links/" target="_blank" rel="noopener"><b>صفحة الروابط المختصرة</b><span>ebrahim-links</span></a>
+    </div>
+    <div class="stores-row reveal">
+      <a href="https://payhip.com/EbrahimAhmed" target="_blank" rel="noopener">متجر Payhip</a>
+      <a href="https://jafaar2.gumroad.com" target="_blank" rel="noopener">متجر Gumroad</a>
+      <a href="https://ko-fi.com/ebrahimahmed" target="_blank" rel="noopener">Ko-fi</a>
+      <a href="https://www.redbubble.com/people/EbrahimJaafar55/shop" target="_blank" rel="noopener">Redbubble — تصاميم عربية</a>
+      <a href="https://khamsat.com/user/ebrahimjaafar" target="_blank" rel="noopener">خمسات — ebrahimjaafar</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <h2>لنبنِ شيئًا معًا</h2>
+      <p>لطلبات الخدمات، وشراكات المحتوى، وأسئلة الكتب والتطبيقات — راسلني بالبريد الإلكتروني، وسأرد عليك كتابيًا في أقرب وقت.</p>
+      <div class="email-line">ebrahimjafaar2@gmail.com</div>
+      <div class="contact-actions">
+        <a class="btn btn-gold" href="mailto:ebrahimjafaar2@gmail.com">أرسل بريدًا</a>
+        <button class="btn btn-ghost" id="copyEmail" type="button">انسخ البريد</button>
+      </div>
+      <div class="copy-note" id="copyNote" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© ٢٠٢٦ EBRAHIM | ابراهيم — جميع الحقوق محفوظة</span>
+    <span>الرواية باسم القلم <span class="latin">Ava Sinclair</span> · الألغاز تحت <span class="latin">Casebook Press</span></span>
+    <a href="#top">العودة للأعلى ↑</a>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+    toggle.addEventListener('click', function(){
+      var open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+
+    var btn = document.getElementById('copyEmail');
+    var note = document.getElementById('copyNote');
+    btn.addEventListener('click', function(){
+      var email = 'ebrahimjafaar2@gmail.com';
+      function done(){ note.textContent = 'تم نسخ البريد ✓'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = email; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(e){ note.textContent = email; }
+        document.body.removeChild(ta);
+      }
+    });
+
+  })();
+</script>
+</body>
+</html>
